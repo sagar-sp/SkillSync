@@ -1,8 +1,10 @@
 import express from "express";
 import cors from "cors";
 import healthRoutes from "./routes/healthRoutes.js";
+import skillRoutes from "./routes/skillRoutes.js";
 import { config } from "./config/env.js";
 import { connectToDatabase } from "./config/db.js";
+import { errorHandler } from "./middlewares/errorHandler.js";
 
 const app = express();
 const PORT = config.PORT;
@@ -18,10 +20,12 @@ app.get("/", (req, res) => {
     res.send("Hello World!\n");
 });
 app.use("/health", healthRoutes);
+app.use("/skill", skillRoutes);
 
 app.use((req, res) => {
     res.status(404).json({ error: "Not Found" });
 });
+app.use(errorHandler);
 
 (async () => {
     try {
@@ -34,3 +38,12 @@ app.use((req, res) => {
         process.exit(1);
     }
 })();
+
+
+process.on("unhandledRejection", (reason, promise) => {
+    console.error("Unhandled Rejection at :", promise, "Reason :", reason);
+})
+
+process.on("uncaughtException", (error) => {
+    console.error("Uncaught Exceprion: ", error);
+})

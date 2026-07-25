@@ -9,10 +9,10 @@ const skillsSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
-    category: {
-        type: String,
-        required: true,
-    },
+    // category: {
+    //     type: String,
+    //     required: true,
+    // },
     level: {
         type: String,
         enum: ["beginner", "intermediate", "advanced"],
