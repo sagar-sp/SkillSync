@@ -8,8 +8,32 @@ export const createSkill = asyncHandler(async (req, res) => {
 });
 
 export const getSkills = asyncHandler(async (req, res, next) => {
-    const skills = await Skills.find();
-    res.status(200).json(skills);
+    const { page, limit, category, level, search, sort } = req.query;
+    const filter = {};
+    if (category) filter.category = category;
+    if (level) filter.level = level;
+    if (search) {
+        filter.name = { $regex: search, $option: "i" }
+    }
+
+    const skip = (page - 1) * limit;
+
+    const [skills, total] = Promise.all([
+        Skill.find(filter).sort(sort).skip(skip).limit(limit),
+        Skill.countDocuments(filter),
+    ]);
+
+    res.status(200).json({
+        success: true,
+        count: skills.length,
+        pagination: {
+            total,
+            page,
+            limit,
+            pages: Math.ceil(total / limit),
+        },
+        data: skills,
+    });
 });
 
 export const getSkillById = asyncHandler(async (req, res, next) => {

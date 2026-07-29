@@ -9,10 +9,6 @@ const skillsSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
-    // category: {
-    //     type: String,
-    //     required: true,
-    // },
     level: {
         type: String,
         enum: ["beginner", "intermediate", "advanced"],
@@ -20,4 +16,4 @@ const skillsSchema = new mongoose.Schema({
     }, 
 },{ timestamps: true });
 
-export default mongoose.model("Skills", skillsSchema);
+export default mongoose.model("Skill", skillsSchema);

@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import healthRoutes from "./routes/healthRoutes.js";
 import skillRoutes from "./routes/skillRoutes.js";
+import bookingRoutes from "./routes/bookingRoutes.js";
 import { config } from "./config/env.js";
 import { connectToDatabase } from "./config/db.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
@@ -21,6 +22,7 @@ app.get("/", (req, res) => {
 });
 app.use("/health", healthRoutes);
 app.use("/skill", skillRoutes);
+app.use("/booking", bookingRoutes)
 
 app.use((req, res) => {
     res.status(404).json({ error: "Not Found" });
